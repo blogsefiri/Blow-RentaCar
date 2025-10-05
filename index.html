@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blow Rent A Car</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{background:#f8f9fa;color:#333;}
+nav{position:fixed;width:100%;top:0;left:0;background:rgba(0,0,0,0.7);display:flex;justify-content:center;padding:10px 0;z-index:1000;}
+nav a{color:white;margin:0 15px;text-decoration:none;font-weight:bold;transition:0.3s;}
+nav a:hover{color:#28a745;}
+header{position:relative;height:600px;background:url('images/firma-resim.jpg') no-repeat center center/cover;}
+header::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:1;}
+.header-content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:white;z-index:2;}
+.header-content p{font-size:28px;margin-bottom:25px;font-weight:bold;}
+.header-content .btn{background:rgba(0,0,0,0.6);padding:15px 35px;font-size:20px;color:white;border:none;border-radius:10px;cursor:pointer;transition:0.3s;}
+.header-content .btn:hover{background:rgba(40,167,69,0.8);transform:translateY(-3px);}
+.marquee{position:absolute;bottom:20px;width:100%;color:#fff;font-weight:bold;white-space:nowrap;overflow:hidden;font-size:18px;z-index:2;}
+.marquee span{display:inline-block;padding-left:100%;animation: marqueeAnim 25s linear infinite;}
+@keyframes marqueeAnim{0%{transform:translateX(0);}100%{transform:translateX(-100%);}}
+.discount-banner{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#ff5733;color:white;padding:8px 15px;border-radius:5px;font-weight:bold;z-index:3;}
+.services{padding:80px 20px;background:#f0f0f0;}
+.services h2{text-align:center;margin-bottom:40px;font-size:32px;}
+.service-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;}
+.service-card{background:white;border-radius:10px;width:220px;padding:20px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:0.3s;}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,0.2);}
+.service-card img{width:80px;height:80px;object-fit:cover;margin-bottom:15px;border-radius:10px;}
+.service-card h3{margin-bottom:10px;font-size:20px;}
+.service-card p{font-size:14px;line-height:1.5;}
+.cars{padding:80px 20px;}
+.cars h2{text-align:center;margin-bottom:40px;font-size:32px;}
+.cars-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;}
+.car-card{background:white;border-radius:10px;width:250px;padding:15px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:0.3s;cursor:pointer;}
+.car-card:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,0.2);}
+.car-card img{width:100%;height:150px;object-fit:cover;margin-bottom:10px;border-radius:10px;}
+.car-card h3{margin-bottom:5px;}
+.car-card p{font-size:14px;margin-bottom:5px;}
+.car-card button{background:#28a745;color:white;border:none;padding:8px 15px;border-radius:8px;cursor:pointer;margin-top:5px;}
+.car-card button:hover{background:#218838;}
+.about{padding:80px 20px;display:flex;flex-wrap:wrap;align-items:center;background:#fff;}
+.about div{flex:1;min-width:300px;padding:20px;}
+.about img{width:100%;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,0.2);}
+.about h2{margin-bottom:20px;}
+.about p{line-height:1.6;}
+.contact{padding:80px 20px;background:#222;color:white;text-align:center;position:relative;}
+.contact h2{margin-bottom:20px;}
+.contact p{margin-bottom:10px;}
+.reserve-box{display:inline-flex;align-items:center;justify-content:center;padding:15px 25px;border:2px solid #28a745;border-radius:12px;font-size:20px;cursor:pointer;background:rgba(0,0,0,0.3);transition:0.3s;margin-top:20px;}
+.reserve-box:hover{background:rgba(40,167,69,0.6);}
+#carModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);justify-content:center;align-items:center;z-index:2000;}
+#carModal .modal-content{background:white;padding:20px;border-radius:10px;max-width:600px;width:90%;position:relative;}
+#carModal .modal-content img{width:100%;border-radius:10px;margin-bottom:15px;}
+#carModal .modal-content h3{margin-bottom:10px;}
+#carModal .modal-content p{margin-bottom:8px;}
+#carModal .modal-content span.close{position:absolute;top:10px;right:15px;font-size:24px;cursor:pointer;}
+@media(max-width:768px){.about{flex-direction:column;}.service-grid,.cars-grid{flex-direction:column;align-items:center;} nav{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="#services">Hizmetlerimiz</a>
+<a href="#cars">Araçlar</a>
+<a href="#about">Hakkımızda</a>
+<a href="#contact">İletişim</a>
+</nav>
+
+<header>
+<div class="discount-banner">Aylık kiralamalarda %30'a varan indirim!</div>
+<div class="header-content">
+<p>Kaliteli hizmet, bilinçli tercihler ile şekillenir</p>
+<button class="btn" onclick="reserveWhatsApp('Rezervasyon Başlat')">Hemen Rezervasyon</button>
+</div>
+<div class="marquee"><span>🚗 Blow Rent A Car ile İstanbul ve İzmir’de güvenli, konforlu ve hızlı araç kiralama! 7/24 yol yardım, şöförlü araç ve vale hizmeti ile her zaman yanınızdayız. 🚗</span></div>
+</header>
+
+<section class="services" id="services">
+<h2>Hizmetlerimiz</h2>
+<div class="service-grid">
+<div class="service-card"><img src="images/yol-yardım.jpg" alt="7/24 Yol Yardım"><h3>7/24 Yol Yardım</h3><p>Acil durumlarda güvenli destek. Her zaman yanınızdayız.</p></div>
+<div class="service-card"><img src="images/şöförlü-araç.jpg" alt="Şöförlü Araç"><h3>Şöförlü Araç</h3><p>Konforlu ve güvenli seyahat için profesyonel şoförlerimizle.</p></div>
+<div class="service-card"><img src="images/kira-anahtar.jpg" alt="Vale Hizmet"><h3>Vale Hizmet</h3><p>Araçlarınız kapınıza teslim, rahat ve güvenli bir hizmet.</p></div>
+</div>
+</section>
+
+<section class="cars" id="cars">
+<h2>Araçlar</h2>
+<div class="cars-grid">
+
+<!-- Buraya tüm araçları tek tek ekledim -->
+<div class="car-card" onclick="openModal('images/bmw-3.20.jpg','BMW 3.20','2500₺ / Gün','Benzin | 7.5L/100km','Konforlu araç, aylık kiralamalarda %30’a varan indirim!')"><img src="images/bmw-3.20.jpg"><h3>BMW 3.20</h3><p>2500₺ / Gün</p><button onclick="reserveWhatsApp('BMW 3.20')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/citroen-celyse.jpg','Citroen Celyse','1500₺ / Gün','Benzin | 6.8L/100km','Ekonomik ve güvenli araç')"><img src="images/citroen-celyse.jpg"><h3>Citroen Celyse</h3><p>1500₺ / Gün</p><button onclick="reserveWhatsApp('Citroen Celyse')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/cla-180coupe.jpg','CLA 180 Coupe','3000₺ / Gün','Benzin | 7.2L/100km','Sportif ve şık tasarım')"><img src="images/cla-180coupe.jpg"><h3>CLA 180 Coupe</h3><p>3000₺ / Gün</p><button onclick="reserveWhatsApp('CLA 180 Coupe')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/fiat-egea.jpg','Fiat Egea','1500₺ / Gün','Benzin | 6.5L/100km','Ekonomik ve konforlu')"><img src="images/fiat-egea.jpg"><h3>Fiat Egea</h3><p>1500₺ / Gün</p><button onclick="reserveWhatsApp('Fiat Egea')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/ford-focus.jpg','Ford Focus','2000₺ / Gün','Benzin | 7L/100km','Güvenli ve pratik')"><img src="images/ford-focus.jpg"><h3>Ford Focus</h3><p>2000₺ / Gün</p><button onclick="reserveWhatsApp('Ford Focus')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/hyundai-i20.jpg','Hyundai i20','1500₺ / Gün','Benzin | 6.2L/100km','Ekonomik şehir aracı')"><img src="images/hyundai-i20.jpg"><h3>Hyundai i20</h3><p>1500₺ / Gün</p><button onclick="reserveWhatsApp('Hyundai i20')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/kia-soluto.jpg','Kia Soluto','2000₺ / Gün','Benzin | 6.9L/100km','Geniş iç hacim')"><img src="images/kia-soluto.jpg"><h3>Kia Soluto</h3><p>2000₺ / Gün</p><button onclick="reserveWhatsApp('Kia Soluto')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/kia-sorento.jpg','Kia Sorento','3500₺ / Gün','Dizel | 8L/100km','SUV konforu')"><img src="images/kia-sorento.jpg"><h3>Kia Sorento</h3><p>3500₺ / Gün</p><button onclick="reserveWhatsApp('Kia Sorento')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/mercedes-vito.jpg','Mercedes Vito','5000₺ / Gün','Dizel | 9L/100km','Geniş ve lüks')"><img src="images/mercedes-vito.jpg"><h3>Mercedes Vito</h3><p>5000₺ / Gün</p><button onclick="reserveWhatsApp('Mercedes Vito')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/opel-corsa.jpg','Opel Corsa','1800₺ / Gün','Benzin | 6.1L/100km','Küçük ve ekonomik')"><img src="images/opel-corsa.jpg"><h3>Opel Corsa</h3><p>1800₺ / Gün</p><button onclick="reserveWhatsApp('Opel Corsa')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/passat.jpg','Passat','2500₺ / Gün','Benzin | 7.4L/100km','Konforlu ve güvenli')"><img src="images/passat.jpg"><h3>Passat</h3><p>2500₺ / Gün</p><button onclick="reserveWhatsApp('Passat')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/peugeot-208.jpg','Peugeot 208','1700₺ / Gün','Benzin | 6.5L/100km','Küçük ve şık')"><img src="images/peugeot-208.jpg"><h3>Peugeot 208</h3><p>1700₺ / Gün</p><button onclick="reserveWhatsApp('Peugeot 208')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/peugeot-301.jpg','Peugeot 301','1500₺ / Gün','Benzin | 6.7L/100km','Ekonomik ve konforlu')"><img src="images/peugeot-301.jpg"><h3>Peugeot 301</h3><p>1500₺ / Gün</p><button onclick="reserveWhatsApp('Peugeot 301')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/peugeot-e-3008.jpg','Peugeot e-3008','2100₺ / Gün','Elektrik | 0L/100km','Elektrikli SUV')"><img src="images/peugeot-e-3008.jpg"><h3>Peugeot e-3008</h3><p>2100₺ / Gün</p><button onclick="reserveWhatsApp('Peugeot e-3008')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/renault-clio.jpg','Renault Clio','1500₺ / Gün','Benzin | 6.4L/100km','Küçük ve ekonomik')"><img src="images/renault-clio.jpg"><h3>Renault Clio</h3><p>1500₺ / Gün</p><button onclick="reserveWhatsApp('Renault Clio')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/renault-megane.jpg','Renault Megane','1900₺ / Gün','Benzin | 7L/100km','Orta sınıf konfor')"><img src="images/renault-megane.jpg"><h3>Renault Megane</h3><p>1900₺ / Gün</p><button onclick="reserveWhatsApp('Renault Megane')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/seat-leon.jpg','Seat Leon','2100₺ / Gün','Benzin | 7.2L/100km','Sportif ve güvenli')"><img src="images/seat-leon.jpg"><h3>Seat Leon</h3><p>2100₺ / Gün</p><button onclick="reserveWhatsApp('Seat Leon')">WhatsApp ile Rezerve Et</button></div>
+
+<div class="car-card" onclick="openModal('images/toyota-corolla.jpg','Toyota Corolla','1500₺ / Gün','Benzin | 6.8L/100km','Ekonomik ve güvenli')"><img src="images/toyota-corolla.jpg"><h3>Toyota Corolla</h3><p>1500₺ / Gün</p><button onclick="reserveWhatsApp('Toyota Corolla')">WhatsApp ile Rezerve Et</button></div>
+
+</div>
+</section>
+
+<section class="about" id="about">
+<div>
+<h2>Hakkımızda</h2>
+<p>Blow Rent A Car olarak 2019 yılından bu yana İstanbul ve İzmir’de araç kiralama sektöründe hizmet veriyoruz. Müşterilerimize sadece araç değil, güven, konfor ve kaliteli bir deneyim sunmayı amaçlıyoruz. İşimizi titizlikle yürütüyor, her aracımızın bakımlarını düzenli yapıyor ve hijyen koşullarına özen gösteriyoruz. Her zaman bilinçli tercihler ile hizmetimizi şekillendiriyor, müşteri memnuniyetini ön planda tutuyoruz. Profesyonel ekibimiz ile her türlü araç ihtiyacınızda, ister günlük kiralama, ister uzun dönem kiralama olsun, yanınızdayız. Titizlik, kalite ve güven ile sektörde öncü olmayı sürdürüyoruz.</p>
+</div>
+<div>
+<img src="images/Hakkında-foto.jpg" alt="Hakkımızda">
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2>İletişim</h2>
+<p>Telefon: 05513450436</p>
+<p>E-posta: info@blowrentacars.com</p>
+<p>Konum: İstanbul / İzmir</p>
+<div class="reserve-box" onclick="reserveWhatsApp('Seyahate Başlamak İstiyorum')">
+<span>1 tıkla aracın kapında</span><span style="font-size:24px; margin-left:10px;">🖱️</span>
+</div>
+</section>
+
+<div id="carModal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">×</span>
+<img id="modalImg" src="">
+<h3 id="modalTitle"></h3>
+<p id="modalPrice"></p>
+<p id="modalFuel"></p>
+<p id="modalDesc"></p>
+<button onclick="reserveWhatsApp(document.getElementById('modalTitle').innerText)">WhatsApp ile Rezerve Et</button>
+</div>
+</div>
+
+<script>
+function openModal(img,title,price,fuel,desc){
+  document.getElementById('carModal').style.display='flex';
+  document.getElementById('modalImg').src=img;
+  document.getElementById('modalTitle').innerText=title;
+  document.getElementById('modalPrice').innerText=price;
+  document.getElementById('modalFuel').innerText=fuel;
+  document.getElementById('modalDesc').innerText=desc;
+}
+function closeModal(){document.getElementById('carModal').style.display='none';}
+function reserveWhatsApp(messageText){
+  const WA_NUMBER='905513450436';
+  const message=encodeURIComponent(Merhaba, ${messageText});
+  const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  const url=isMobile?https://wa.me/${WA_NUMBER}?text=${message}:https://web.whatsapp.com/send?phone=${WA_NUMBER}&text=${message};
+  window.open(url,'_blank');
+}
+</script>
+
+</body>
+</html>
